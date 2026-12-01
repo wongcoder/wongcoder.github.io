@@ -1,0 +1,21 @@
+{
+  "name": "wongcoder.github.io",
+  "version": "1.0.0",
+  "description": "This is my portfolio. I basically just used a CDN since I'm too cheap to deploy on AWS/Azure with a fully featured app.",
+  "main": "index.js",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@astrojs/tailwind": "^5.1.0",
+    "astro": "^4.16.18",
+    "sharp": "^0.32.6",
+    "tailwindcss": "^3.4.0"
+  }
+}

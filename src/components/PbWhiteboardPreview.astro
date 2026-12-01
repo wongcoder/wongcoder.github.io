@@ -1,0 +1,194 @@
+---
+import { Image } from 'astro:assets';
+import pbShot from '../assets/pbwhiteboard-shot.png';
+---
+
+<figure class="border border-rule bg-[#0a0d14]">
+  <div class="relative aspect-[16/10] w-full overflow-hidden">
+    <!-- Interactive Animated Court View -->
+    <div id="pb-live-view" class="h-full w-full">
+      <svg viewBox="0 0 640 400" class="h-full w-full" aria-label="Interactive Pickleball Tactical Court">
+        <rect x="40" y="30" width="560" height="340" rx="6" fill="#132238" stroke="#334155" stroke-width="2" />
+        <rect x="80" y="60" width="480" height="280" fill="#1e3a5f" stroke="#e2e8f0" stroke-width="2.5" />
+        <rect x="230" y="60" width="180" height="280" fill="#172e4d" stroke="#e2e8f0" stroke-width="2" />
+        <line x1="320" y1="50" x2="320" y2="350" stroke="#4ade80" stroke-width="3" stroke-dasharray="6 4" />
+        <line x1="80" y1="200" x2="230" y2="200" stroke="#e2e8f0" stroke-width="2" />
+        <line x1="410" y1="200" x2="560" y2="200" stroke="#e2e8f0" stroke-width="2" />
+
+        <path
+          id="pb-play-path"
+          d="M 135 270 Q 260 150 385 135"
+          fill="none"
+          stroke="#a855f7"
+          stroke-width="3.5"
+          stroke-linecap="round"
+          stroke-dasharray="420"
+          class="pb-draw-path"
+        />
+        <path
+          id="pb-move-path"
+          d="M 135 270 L 210 245"
+          fill="none"
+          stroke="#4ade80"
+          stroke-width="2.5"
+          stroke-dasharray="5 5"
+          opacity="0.85"
+        />
+
+        <polygon id="pb-cone" points="385,122 376,142 394,142" fill="#fbbf24" class="pb-pulse" />
+
+        <g class="pb-token-p1">
+          <circle cx="135" cy="270" r="16" fill="#3b82f6" stroke="#fff" stroke-width="2" />
+          <text x="135" y="275" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" font-family="Inter, sans-serif">P1</text>
+        </g>
+        <g>
+          <circle cx="205" cy="135" r="16" fill="#10b981" stroke="#fff" stroke-width="2" />
+          <text x="205" y="140" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" font-family="Inter, sans-serif">P2</text>
+        </g>
+        <g>
+          <circle cx="435" cy="135" r="16" fill="#ef4444" stroke="#fff" stroke-width="2" />
+          <text x="435" y="140" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" font-family="Inter, sans-serif">O1</text>
+        </g>
+        <g>
+          <circle cx="435" cy="265" r="16" fill="#f97316" stroke="#fff" stroke-width="2" />
+          <text x="435" y="270" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" font-family="Inter, sans-serif">O2</text>
+        </g>
+
+        <circle cx="135" cy="270" r="6" fill="#fde047" stroke="#09090b" stroke-width="1.5" class="pb-ball-anim" />
+      </svg>
+    </div>
+
+    <!-- Real App Screenshot View -->
+    <div id="pb-shot-view" class="hidden h-full w-full">
+      <Image
+        src={pbShot}
+        alt="Pickle Play Whiteboard tactical canvas application screenshot"
+        widths={[640, 960, 1280]}
+        sizes="(max-width: 1024px) 100vw, 680px"
+        format="webp"
+        quality={85}
+        loading="eager"
+        class="h-full w-full object-cover"
+      />
+    </div>
+  </div>
+
+  <!-- Editorial Caption + Interactive Mode Controls -->
+  <figcaption class="flex flex-wrap items-center justify-between gap-2 border-t border-rule bg-paper px-3.5 py-2 font-mono text-[11px] text-stone">
+    <span>FIG 01 — PICKLE PLAY WHITEBOARD</span>
+    <div class="flex items-center gap-1.5">
+      <button
+        type="button"
+        data-pb-mode="stack"
+        class="pb-mode-btn border border-ink bg-ink px-2 py-0.5 text-[10px] font-medium text-paper transition"
+      >
+        3rd Shot Drop
+      </button>
+      <button
+        type="button"
+        data-pb-mode="poach"
+        class="pb-mode-btn border border-ink/25 px-2 py-0.5 text-[10px] font-medium text-ink transition hover:border-vermilion hover:text-vermilion"
+      >
+        Kitchen Poach
+      </button>
+      <button
+        type="button"
+        data-pb-mode="screenshot"
+        class="pb-mode-btn border border-ink/25 px-2 py-0.5 text-[10px] font-medium text-ink transition hover:border-vermilion hover:text-vermilion"
+      >
+        App UI
+      </button>
+    </div>
+  </figcaption>
+</figure>
+
+<script>
+  const modes: Record<string, { path: string; move: string; cone: string }> = {
+    stack: {
+      path: 'M 135 270 Q 260 150 385 135',
+      move: 'M 135 270 L 210 245',
+      cone: '385,122 376,142 394,142',
+    },
+    poach: {
+      path: 'M 205 135 Q 320 215 470 285',
+      move: 'M 205 135 L 212 215',
+      cone: '470,272 461,292 479,292',
+    },
+  };
+
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.pb-mode-btn');
+  const liveView = document.getElementById('pb-live-view');
+  const shotView = document.getElementById('pb-shot-view');
+  const playPath = document.getElementById('pb-play-path');
+  const movePath = document.getElementById('pb-move-path');
+  const cone = document.getElementById('pb-cone');
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const mode = btn.dataset.pbMode || 'stack';
+
+      if (mode === 'screenshot') {
+        liveView?.classList.add('hidden');
+        shotView?.classList.remove('hidden');
+      } else {
+        shotView?.classList.add('hidden');
+        liveView?.classList.remove('hidden');
+        const cfg = modes[mode];
+        if (cfg) {
+          playPath?.setAttribute('d', cfg.path);
+          movePath?.setAttribute('d', cfg.move);
+          cone?.setAttribute('points', cfg.cone);
+        }
+      }
+
+      buttons.forEach((b) => {
+        b.classList.remove('border-ink', 'bg-ink', 'text-paper');
+        b.classList.add('border-ink/25', 'text-ink');
+      });
+      btn.classList.add('border-ink', 'bg-ink', 'text-paper');
+      btn.classList.remove('border-ink/25', 'text-ink');
+    });
+  });
+</script>
+
+<style>
+  .pb-draw-path {
+    animation: pbDraw 3.2s ease-in-out infinite;
+  }
+  .pb-token-p1 {
+    animation: pbAdvance 3.2s ease-in-out infinite;
+  }
+  .pb-ball-anim {
+    animation: pbBall 3.2s ease-in-out infinite;
+  }
+  .pb-pulse {
+    transform-origin: center;
+    animation: pbPulse 1.8s ease-in-out infinite;
+  }
+  @keyframes pbDraw {
+    0% { stroke-dashoffset: 420; opacity: 0.35; }
+    45%, 85% { stroke-dashoffset: 0; opacity: 1; }
+    100% { stroke-dashoffset: 0; opacity: 0.35; }
+  }
+  @keyframes pbAdvance {
+    0%, 15% { transform: translate(0, 0); }
+    60%, 85% { transform: translate(65px, -22px); }
+    100% { transform: translate(0, 0); }
+  }
+  @keyframes pbBall {
+    0% { transform: translate(0, 0); opacity: 0; }
+    15% { transform: translate(0, 0); opacity: 1; }
+    55% { transform: translate(250px, -135px); opacity: 1; }
+    85%, 100% { transform: translate(250px, -135px); opacity: 0; }
+  }
+  @keyframes pbPulse {
+    0%, 100% { opacity: 0.75; }
+    50% { opacity: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pb-draw-path, .pb-token-p1, .pb-ball-anim, .pb-pulse {
+      animation: none;
+      stroke-dashoffset: 0;
+    }
+  }
+</style>

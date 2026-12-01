@@ -1,0 +1,49 @@
+---
+import { Image } from 'astro:assets';
+import s2000Hero from '../assets/heromotives-s2000.jpg';
+---
+
+<figure class="group border border-rule bg-ink">
+  <div class="relative overflow-hidden">
+    <Image
+      src={s2000Hero}
+      alt="Heromotives Global Time Attack Honda S2000 track build"
+      widths={[640, 960, 1280]}
+      sizes="(max-width: 1024px) 100vw, 680px"
+      format="webp"
+      quality={82}
+      loading="eager"
+      class="block w-full h-auto object-cover transition duration-500 ease-out group-hover:scale-[1.02]"
+    />
+    <div class="absolute bottom-3 left-3 bg-ink/85 px-3 py-1.5 backdrop-blur-sm">
+      <p id="hero-i18n-tagline" class="font-mono text-[11px] text-paper">
+        Build, Drive, Understand Better. — S2000 Builds &amp; Diagnostics
+      </p>
+    </div>
+  </div>
+  <figcaption class="flex items-center justify-between border-t border-rule bg-paper px-3.5 py-2 font-mono text-[11px] text-stone">
+    <span>FIG 02 — HEROMOTIVES (S2000 TIME ATTACK)</span>
+    <button
+      type="button"
+      id="hero-lang-toggle"
+      class="border border-ink/25 px-2 py-0.5 text-[10px] font-medium text-ink transition hover:border-vermilion hover:text-vermilion"
+    >
+      EN / JP
+    </button>
+  </figcaption>
+</figure>
+
+<script>
+  const toggleBtn = document.getElementById('hero-lang-toggle');
+  const tagline = document.getElementById('hero-i18n-tagline');
+  let isJp = false;
+
+  toggleBtn?.addEventListener('click', () => {
+    isJp = !isJp;
+    if (tagline) {
+      tagline.textContent = isJp
+        ? 'ヒロモーティブ — S2000 ビルド・K24チューニング・整備記録'
+        : 'Build, Drive, Understand Better. — S2000 Builds & Diagnostics';
+    }
+  });
+</script>
