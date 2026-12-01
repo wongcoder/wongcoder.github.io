@@ -7,6 +7,7 @@
     "dev": "astro dev",
     "start": "astro dev",
     "build": "astro build",
+    "build:pages": "astro build && node -e \"const fs=require('fs'); fs.copyFileSync('dist/index.html','index.html'); fs.rmSync('_astro',{recursive:true,force:true}); fs.cpSync('dist/_astro','_astro',{recursive:true});\"",
     "preview": "astro preview"
   },
   "keywords": [],
