@@ -1,0 +1,32 @@
+---
+interface Props {
+  isHome?: boolean;
+  showProgress?: boolean;
+}
+
+const { isHome = true, showProgress = isHome } = Astro.props;
+const brandHref = isHome ? '#top' : '/';
+const workHref = isHome ? '#work' : '/#work';
+const impactHref = isHome ? '#impact' : '/#impact';
+---
+
+<header class="sticky top-0 z-50 border-b border-rule bg-paper/90 backdrop-blur-md">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-4">
+    <a href={brandHref} class="whitespace-nowrap font-mono text-xs font-medium uppercase tracking-widest text-ink">
+      Matthew Wong <span class="hidden sm:inline"><span class="text-vermilion">/</span> Tempe, AZ</span>
+    </a>
+    <nav class="flex items-center gap-4 font-mono text-xs uppercase tracking-wider text-stone sm:gap-6">
+      <a href={workHref} class="whitespace-nowrap transition hover:text-ink">Work</a>
+      <a href={impactHref} class="whitespace-nowrap transition hover:text-ink">Impact</a>
+      <a
+        href="/resume/wongcoderResume.pdf"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="whitespace-nowrap border border-ink bg-ink px-2.5 py-1.5 text-paper transition hover:border-vermilion hover:bg-vermilion sm:px-3"
+      >
+        Resume ↗
+      </a>
+    </nav>
+  </div>
+  {showProgress && <div id="scroll-progress" class="h-[2px] w-full origin-left scale-x-0 bg-vermilion"></div>}
+</header>

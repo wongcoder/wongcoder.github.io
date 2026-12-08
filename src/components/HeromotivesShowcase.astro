@@ -26,6 +26,8 @@ import s2000Hero from '../assets/heromotives-s2000.jpg';
     <button
       type="button"
       id="hero-lang-toggle"
+      aria-pressed="false"
+      aria-label="Toggle Heromotives tagline between English and Japanese"
       class="border border-ink/25 px-2 py-0.5 text-[10px] font-medium text-ink transition hover:border-vermilion hover:text-vermilion"
     >
       EN / JP
@@ -40,6 +42,7 @@ import s2000Hero from '../assets/heromotives-s2000.jpg';
 
   toggleBtn?.addEventListener('click', () => {
     isJp = !isJp;
+    toggleBtn.setAttribute('aria-pressed', String(isJp));
     if (tagline) {
       tagline.textContent = isJp
         ? 'ヒロモーティブ — S2000 ビルド・K24チューニング・整備記録'

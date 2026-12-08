@@ -1,0 +1,51 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+---
+
+<Layout
+  title="404 — Page Not Found | Matthew Wong"
+  description="The requested page could not be found on thewongcode.net."
+>
+  <div class="flex min-h-screen flex-col">
+    <SiteHeader isHome={false} />
+
+    <main class="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-6 py-20 sm:py-28">
+      <div class="border-y border-rule py-12 sm:py-16">
+        <div class="font-mono text-xs uppercase tracking-widest text-vermilion">
+          HTTP 404 · Not Found
+        </div>
+        <h1 class="mt-4 font-display text-5xl font-bold tracking-tight text-ink sm:text-7xl leading-[0.98]">
+          Page not found<span class="font-serif italic font-normal text-stone">.</span>
+        </h1>
+        <p class="mt-6 max-w-xl text-sm leading-relaxed text-stone sm:text-base">
+          The route you requested does not exist or may have moved. Head back to the main index to browse recent builds and production impact.
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center gap-4">
+          <a
+            href="/"
+            class="inline-block border border-ink bg-ink px-4 py-2 font-mono text-xs uppercase tracking-wider text-paper transition hover:border-vermilion hover:bg-vermilion"
+          >
+            Back to Home ↗
+          </a>
+          <a
+            href="/#work"
+            class="inline-block border border-ink px-4 py-2 font-mono text-xs uppercase tracking-wider text-ink transition hover:border-vermilion hover:text-vermilion"
+          >
+            Selected Projects
+          </a>
+          <a
+            href="/pbwhiteboard/"
+            class="font-mono text-xs uppercase tracking-wider text-stone underline decoration-rule underline-offset-4 transition hover:text-vermilion hover:decoration-vermilion"
+          >
+            Pickle Play Whiteboard ↗
+          </a>
+        </div>
+      </div>
+    </main>
+
+    <SiteFooter />
+  </div>
+</Layout>

@@ -76,10 +76,11 @@ import pbShot from '../assets/pbwhiteboard-shot.png';
   <!-- Editorial Caption + Interactive Mode Controls -->
   <figcaption class="flex flex-wrap items-center justify-between gap-2 border-t border-rule bg-paper px-3.5 py-2 font-mono text-[11px] text-stone">
     <span>FIG 01 — PICKLE PLAY WHITEBOARD</span>
-    <div class="flex items-center gap-1.5">
+    <div class="flex items-center gap-1.5" role="group" aria-label="Pickle Play Whiteboard view mode">
       <button
         type="button"
         data-pb-mode="stack"
+        aria-pressed="true"
         class="pb-mode-btn border border-ink bg-ink px-2 py-0.5 text-[10px] font-medium text-paper transition"
       >
         3rd Shot Drop
@@ -87,6 +88,7 @@ import pbShot from '../assets/pbwhiteboard-shot.png';
       <button
         type="button"
         data-pb-mode="poach"
+        aria-pressed="false"
         class="pb-mode-btn border border-ink/25 px-2 py-0.5 text-[10px] font-medium text-ink transition hover:border-vermilion hover:text-vermilion"
       >
         Kitchen Poach
@@ -94,6 +96,7 @@ import pbShot from '../assets/pbwhiteboard-shot.png';
       <button
         type="button"
         data-pb-mode="screenshot"
+        aria-pressed="false"
         class="pb-mode-btn border border-ink/25 px-2 py-0.5 text-[10px] font-medium text-ink transition hover:border-vermilion hover:text-vermilion"
       >
         App UI
@@ -142,11 +145,14 @@ import pbShot from '../assets/pbwhiteboard-shot.png';
       }
 
       buttons.forEach((b) => {
-        b.classList.remove('border-ink', 'bg-ink', 'text-paper');
-        b.classList.add('border-ink/25', 'text-ink');
+        const isActive = b === btn;
+        b.setAttribute('aria-pressed', String(isActive));
+        b.classList.toggle('border-ink', isActive);
+        b.classList.toggle('bg-ink', isActive);
+        b.classList.toggle('text-paper', isActive);
+        b.classList.toggle('border-ink/25', !isActive);
+        b.classList.toggle('text-ink', !isActive);
       });
-      btn.classList.add('border-ink', 'bg-ink', 'text-paper');
-      btn.classList.remove('border-ink/25', 'text-ink');
     });
   });
 </script>
