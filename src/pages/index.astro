@@ -4,6 +4,8 @@ import Layout from '../layouts/Layout.astro';
 import PbWhiteboardPreview from '../components/PbWhiteboardPreview.astro';
 import HeromotivesShowcase from '../components/HeromotivesShowcase.astro';
 import heroPhoto from '../assets/hero-photo.jpg';
+import catChristmas from '../assets/cat-christmas.jpg';
+import pickleballCrew from '../assets/pickleball-crew.jpg';
 
 const impactRows = [
   {
@@ -47,6 +49,7 @@ const impactRows = [
       <nav class="flex items-center gap-6 font-mono text-xs uppercase tracking-wider text-stone">
         <a href="#work" class="transition hover:text-ink">Work</a>
         <a href="#impact" class="transition hover:text-ink">Impact</a>
+        <a href="#photos" class="transition hover:text-ink">Photos</a>
         <a
           href="/resume/wongcoderResume.pdf"
           target="_blank"
@@ -263,6 +266,63 @@ const impactRows = [
               <p class="text-sm leading-relaxed text-stone lg:col-span-8">{row.summary}</p>
             </div>
           ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Photography & Life Outside Code -->
+    <section id="photos" class="border-t border-rule">
+      <div class="mx-auto max-w-6xl px-6 py-20">
+        <div class="mb-12 flex flex-col justify-between gap-4 border-b border-rule pb-6 sm:flex-row sm:items-end" data-reveal>
+          <div>
+            <span class="font-mono text-xs uppercase tracking-widest text-vermilion">Photography &amp; Community</span>
+            <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+              Beyond Code
+            </h2>
+          </div>
+          <p class="max-w-sm text-sm text-stone">
+            Moments off the clock—weekend pickleball sessions, track days, and quiet frames at home.
+          </p>
+        </div>
+
+        <div class="grid gap-8 md:grid-cols-2">
+          <figure class="group border border-rule bg-ink" data-curtain>
+            <div class="aspect-[4/3] overflow-hidden">
+              <Image
+                src={pickleballCrew}
+                alt="Pickleball group portrait at Pickleball Backyard"
+                widths={[640, 960, 1280]}
+                sizes="(max-width: 768px) 100vw, 560px"
+                format="webp"
+                quality={82}
+                loading="eager"
+                class="h-full w-full object-cover object-center transition duration-500 ease-out group-hover:scale-[1.02]"
+              />
+            </div>
+            <figcaption class="flex items-center justify-between border-t border-rule bg-paper px-3.5 py-2.5 font-mono text-[11px] uppercase tracking-wider text-stone">
+              <span>FIG 03 — PICKLEBALL BACKYARD CREW</span>
+              <span>ARIZONA</span>
+            </figcaption>
+          </figure>
+
+          <figure class="group border border-rule bg-ink" data-curtain>
+            <div class="aspect-[4/3] overflow-hidden">
+              <Image
+                src={catChristmas}
+                alt="Cat resting under a lit Christmas tree"
+                widths={[640, 960, 1280]}
+                sizes="(max-width: 768px) 100vw, 560px"
+                format="webp"
+                quality={82}
+                loading="eager"
+                class="h-full w-full object-cover object-center transition duration-500 ease-out group-hover:scale-[1.02]"
+              />
+            </div>
+            <figcaption class="flex items-center justify-between border-t border-rule bg-paper px-3.5 py-2.5 font-mono text-[11px] uppercase tracking-wider text-stone">
+              <span>FIG 04 — WINTER UNDER THE TREE</span>
+              <span>HOME</span>
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>
