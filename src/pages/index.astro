@@ -11,6 +11,9 @@ const impactRows = [
   {
     index: '01',
     metric: '122,000+ Sellers',
+    prefix: '',
+    target: '122000',
+    suffix: '+ Sellers',
     scope: 'Cross-Org · Tier-1',
     summary:
       'Shipped seller-set additional handling times for pallet delivery ($831M in pilot sales) by leading key redesigns of Amazon’s first extensible Additional Handling Time platform across 5 services owned by 3 teams, building shared audit libraries and an event-driven caching layer for all Amazon orders.',
@@ -18,6 +21,10 @@ const impactRows = [
   {
     index: '02',
     metric: '~15 → 1,000+ TPS',
+    prefix: '~15 → ',
+    start: '15',
+    target: '1000',
+    suffix: '+ TPS',
     scope: 'Cross-Team · 480k Sellers',
     summary:
       'Powered Amazon’s business hour delivery policy by partnering across seller-metrics and reporting teams to migrate a daily batch metric store to a real-time SQS event-driven ingestion service writing DynamoDB aggregations and bucketed order-level records.',
@@ -25,6 +32,9 @@ const impactRows = [
   {
     index: '03',
     metric: '1 Month → ~1 Week',
+    prefix: '1 Month → ~',
+    target: '1',
+    suffix: ' Week',
     scope: 'Partner Org · 100k+ Biz',
     summary:
       'Engineered an AI agent skills library (Claude Code, Codex, Kiro) for automated codebase analysis and full-stack code generation, enabling external partner Veeqo to deliver Amazon Business order support with no prior domain context.',
@@ -32,6 +42,9 @@ const impactRows = [
   {
     index: '04',
     metric: '50M+ Packages / Mo',
+    prefix: '',
+    target: '50',
+    suffix: 'M+ Packages / Mo',
     scope: 'Cross-Org · 79.8% → 81.4%',
     summary:
       'Collaborated across risk, rule-engine, and fulfillment teams to architect a per-order rules engine aggregating 30-day seller metrics (extensible to ML models and new signals) for signature-required recommendations across US and EU5 markets.',
@@ -48,8 +61,9 @@ const impactRows = [
     <section class="mx-auto max-w-6xl px-6 pt-14 pb-16 sm:pt-20 sm:pb-24">
       <div class="grid gap-8 lg:grid-cols-12 lg:items-end">
         <div class="lg:col-span-8">
-          <div class="anim-hero-1 font-mono text-xs uppercase tracking-widest text-vermilion">
-            Software Development Engineer II · Photographer
+          <div class="anim-hero-1 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-vermilion">
+            <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-vermilion motion-safe:animate-pulse" aria-hidden="true"></span>
+            <span>Software Development Engineer II · Photographer</span>
           </div>
           <h1 class="anim-hero-2 mt-4 font-display text-5xl font-bold tracking-tight text-ink sm:text-7xl leading-[0.98]">
             Matthew Wong<span class="font-serif italic font-normal text-stone">.</span>
@@ -80,7 +94,7 @@ const impactRows = [
             id="hero-parallax-img"
             src={heroPhoto}
             alt="Airport terminal silhouettes against overcast sky, photographed by Matthew Wong"
-            widths={[640, 1024, 1440]}
+            widths={[480, 768, 1024, 1440]}
             sizes="(max-width: 1200px) 100vw, 1152px"
             format="webp"
             quality={82}
@@ -146,7 +160,7 @@ const impactRows = [
                 href="https://thewongcode.net/pbwhiteboard/"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-block border border-ink bg-ink px-4 py-2 font-mono text-xs uppercase tracking-wider text-paper transition hover:border-vermilion hover:bg-vermilion"
+                class="inline-block border border-ink bg-ink px-4 py-2 font-mono text-xs uppercase tracking-wider text-paper transition active:scale-[0.98] hover:border-vermilion hover:bg-vermilion"
               >
                 Visit Live Site ↗
               </a>
@@ -154,7 +168,7 @@ const impactRows = [
                 href="https://github.com/wongcoder/pbwhiteboard"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-block border border-ink px-4 py-2 font-mono text-xs uppercase tracking-wider text-ink transition hover:border-vermilion hover:text-vermilion"
+                class="inline-block border border-ink px-4 py-2 font-mono text-xs uppercase tracking-wider text-ink transition active:scale-[0.98] hover:border-vermilion hover:text-vermilion"
               >
                 Source on GitHub ↗
               </a>
@@ -194,7 +208,7 @@ const impactRows = [
                 href="https://heromotives.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-block border border-ink bg-ink px-4 py-2 font-mono text-xs uppercase tracking-wider text-paper transition hover:border-vermilion hover:bg-vermilion"
+                class="inline-block border border-ink bg-ink px-4 py-2 font-mono text-xs uppercase tracking-wider text-paper transition active:scale-[0.98] hover:border-vermilion hover:bg-vermilion"
               >
                 Visit Live Site ↗
               </a>
@@ -202,7 +216,7 @@ const impactRows = [
                 href="https://github.com/wongcoder/heromotives"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-block border border-ink px-4 py-2 font-mono text-xs uppercase tracking-wider text-ink transition hover:border-vermilion hover:text-vermilion"
+                class="inline-block border border-ink px-4 py-2 font-mono text-xs uppercase tracking-wider text-ink transition active:scale-[0.98] hover:border-vermilion hover:text-vermilion"
               >
                 Source on GitHub ↗
               </a>
@@ -218,29 +232,110 @@ const impactRows = [
     <!-- Engineering Impact Ledger -->
     <section id="impact" class="border-t border-rule">
       <div class="mx-auto max-w-6xl px-6 py-20">
-        <div class="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end" data-reveal>
+        <div class="mb-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-end" data-reveal>
           <div>
             <span class="font-mono text-xs uppercase tracking-widest text-vermilion">Amazon · SDE II · 2020–Present</span>
             <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
               Production Impact
             </h2>
           </div>
-          <a
-            href="/resume/wongcoderResume.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="font-mono text-xs uppercase tracking-wider text-ink underline decoration-rule underline-offset-4 transition hover:text-vermilion hover:decoration-vermilion"
+
+          <!-- Interactive Visual Resume Dossier Card (zero PDF fetch until clicked) -->
+          <div
+            id="resume-dossier"
+            class="resume-card group relative overflow-hidden border border-ink/25 bg-paper p-3.5 transition-colors duration-200 hover:border-ink sm:min-w-[360px]"
           >
-            Download Full Resume (PDF) ↗
-          </a>
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <div class="flex items-center gap-3.5">
+                <!-- Animated Mini Resume Sheet Stack SVG -->
+                <div class="relative shrink-0" aria-hidden="true">
+                  <svg viewBox="0 0 38 46" class="h-11 w-9 overflow-visible">
+                    <!-- Back Sheet -->
+                    <rect
+                      x="5"
+                      y="4"
+                      width="28"
+                      height="38"
+                      fill="#EAE8E1"
+                      stroke="#141413"
+                      stroke-opacity="0.25"
+                      stroke-width="1"
+                      class="resume-sheet-back transition-transform duration-300 ease-out"
+                    />
+                    <!-- Front Sheet -->
+                    <g class="resume-sheet-front transition-transform duration-300 ease-out">
+                      <path d="M 2 2 H 24 L 31 9 V 41 H 2 Z" fill="#F5F4F0" stroke="#141413" stroke-width="1.2" />
+                      <!-- Dog-ear fold -->
+                      <path d="M 24 2 V 9 H 31" fill="#E8482B" fill-opacity="0.16" stroke="#141413" stroke-width="1.1" stroke-linejoin="round" />
+                      <!-- Two-column layout schematic bars -->
+                      <rect x="4.5" y="6" width="6.5" height="31" fill="#141413" fill-opacity="0.08" />
+                      <line x1="13" y1="12" x2="26" y2="12" stroke="#E8482B" stroke-width="1.6" stroke-linecap="round" />
+                      <line x1="13" y1="17" x2="27" y2="17" stroke="#141413" stroke-opacity="0.55" stroke-width="1.2" stroke-linecap="round" />
+                      <line x1="13" y1="21" x2="24" y2="21" stroke="#141413" stroke-opacity="0.35" stroke-width="1.2" stroke-linecap="round" />
+                      <line x1="13" y1="26" x2="27" y2="26" stroke="#141413" stroke-opacity="0.55" stroke-width="1.2" stroke-linecap="round" />
+                      <line x1="13" y1="30" x2="22" y2="30" stroke="#141413" stroke-opacity="0.35" stroke-width="1.2" stroke-linecap="round" />
+                      <line x1="13" y1="35" x2="26" y2="35" stroke="#141413" stroke-opacity="0.35" stroke-width="1.2" stroke-linecap="round" />
+                    </g>
+                  </svg>
+                </div>
+
+                <div>
+                  <div id="resume-status-label" role="status" aria-live="polite" class="font-mono text-[10px] uppercase tracking-widest text-vermilion">
+                    Curriculum Vitae · 1 Page
+                  </div>
+                  <div class="font-display text-base font-bold leading-tight text-ink">
+                    Full Resume (PDF)
+                  </div>
+                  <div class="mt-0.5 font-mono text-[10px] text-stone">
+                    Amazon SDE II · 2020–Present
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider">
+                <a
+                  id="resume-view-btn"
+                  href="/resume/wongcoderResume.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 border border-ink/30 px-2.5 py-1.5 text-ink transition active:scale-95 hover:border-vermilion hover:text-vermilion"
+                >
+                  <span>View</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+                <a
+                  id="resume-download-btn"
+                  href="/resume/wongcoderResume.pdf"
+                  download="Matthew_Wong_Resume.pdf"
+                  class="inline-flex items-center gap-1.5 border border-ink bg-ink px-2.5 py-1.5 text-paper transition active:scale-95 hover:border-vermilion hover:bg-vermilion"
+                >
+                  <span id="resume-download-text">Download</span>
+                  <svg id="resume-download-arrow" viewBox="0 0 12 12" class="h-3 w-3 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                    <path d="M6 1.5v6.5m0 0L3.2 5.3M6 8l2.8-2.7M2 10.5h8" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <!-- Progress sweep bar on click/download -->
+            <div id="resume-progress-bar" class="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] origin-left scale-x-0 bg-vermilion transition-transform duration-500 ease-out"></div>
+          </div>
         </div>
 
         <div class="divide-y divide-rule border-y border-rule">
           {impactRows.map((row) => (
             <div class="group grid gap-4 py-6 transition-colors duration-200 hover:bg-ink/[0.025] lg:grid-cols-12 lg:items-baseline" data-reveal>
-              <div class="font-mono text-xs text-stone transition-transform duration-200 group-hover:translate-x-1 group-hover:text-vermilion lg:col-span-1">{row.index}</div>
+              <div class="font-mono text-xs text-stone transition-transform duration-200 [@media(hover:hover)]:group-hover:translate-x-1 group-hover:text-vermilion lg:col-span-1">{row.index}</div>
               <div class="lg:col-span-3">
-                <div class="font-display text-xl font-bold tracking-tight text-ink">{row.metric}</div>
+                <div
+                  class="impact-metric font-display text-xl font-bold tracking-tight text-ink tabular-nums"
+                  data-prefix={row.prefix}
+                  data-start={row.start ?? '0'}
+                  data-target={row.target}
+                  data-suffix={row.suffix}
+                >
+                  {row.metric}
+                </div>
                 <div class="mt-0.5 font-mono text-[11px] uppercase tracking-wider text-vermilion">{row.scope}</div>
               </div>
               <p class="text-sm leading-relaxed text-stone lg:col-span-8">{row.summary}</p>
@@ -254,3 +349,112 @@ const impactRows = [
   <!-- Minimal Editorial Footer -->
   <SiteFooter />
 </Layout>
+
+<script>
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Interactive Resume Dossier feedback
+  const dossier = document.getElementById('resume-dossier');
+  const statusLabel = document.getElementById('resume-status-label');
+  const viewBtn = document.getElementById('resume-view-btn');
+  const downloadBtn = document.getElementById('resume-download-btn');
+  const downloadText = document.getElementById('resume-download-text');
+  const progressSweep = document.getElementById('resume-progress-bar');
+  let resetTimer: number | undefined;
+
+  const triggerResumeFeedback = (statusMsg: string, btnLabel = 'Download') => {
+    window.clearTimeout(resetTimer);
+    dossier?.classList.add('is-active');
+    if (statusLabel) statusLabel.textContent = statusMsg;
+    if (downloadText) downloadText.textContent = btnLabel;
+    if (progressSweep) {
+      progressSweep.style.transform = 'scaleX(1)';
+    }
+
+    resetTimer = window.setTimeout(() => {
+      dossier?.classList.remove('is-active');
+      if (statusLabel) statusLabel.textContent = 'Curriculum Vitae · 1 Page';
+      if (downloadText) downloadText.textContent = 'Download';
+      if (progressSweep) {
+        progressSweep.style.transform = 'scaleX(0)';
+      }
+    }, 1800);
+  };
+
+  viewBtn?.addEventListener('click', () => {
+    triggerResumeFeedback('Opening PDF in New Tab ✓');
+  });
+
+  downloadBtn?.addEventListener('click', () => {
+    triggerResumeFeedback('Resume Saved ✓', 'Saved ✓');
+  });
+
+  // Impact metrics subtle count-up on scroll (desktop & mobile safe, tabular-nums)
+  const metricEls = Array.from(document.querySelectorAll<HTMLElement>('.impact-metric'));
+  if (!prefersReduced && metricEls.length && 'IntersectionObserver' in window) {
+    const animateMetric = (el: HTMLElement) => {
+      if (el.dataset.counted === '1') return;
+      el.dataset.counted = '1';
+      const from = Number(el.dataset.start || '0');
+      const target = Number(el.dataset.target || '0');
+      if (!Number.isFinite(target) || target <= 1 || target <= from) return;
+      const prefix = el.dataset.prefix || '';
+      const suffix = el.dataset.suffix || '';
+      const duration = 680;
+      const start = performance.now();
+
+      const step = (now: number) => {
+        const t = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - t, 3);
+        const val = Math.round(from + (target - from) * eased);
+        el.textContent = `${prefix}${val.toLocaleString('en-US')}${suffix}`;
+        if (t < 1) {
+          requestAnimationFrame(step);
+        }
+      };
+      requestAnimationFrame(step);
+    };
+
+    const metricObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            animateMetric(entry.target as HTMLElement);
+            metricObserver.unobserve(entry.target);
+          }
+        }
+      },
+      { threshold: 0.25 }
+    );
+    metricEls.forEach((el) => metricObserver.observe(el));
+  }
+</script>
+
+<style>
+  @media (hover: hover) {
+    .resume-card:hover .resume-sheet-front {
+      transform: translate(-1.5px, -2.5px) rotate(-2.5deg);
+    }
+    .resume-card:hover .resume-sheet-back {
+      transform: translate(2px, 1.5px) rotate(3deg);
+    }
+    .resume-card:hover #resume-download-arrow {
+      transform: translateY(1.5px);
+    }
+  }
+  .resume-card.is-active .resume-sheet-front {
+    transform: translate(-2px, -3px) rotate(-3deg);
+  }
+  .resume-card.is-active .resume-sheet-back {
+    transform: translate(2.5px, 2px) rotate(3.5deg);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .resume-sheet-front,
+    .resume-sheet-back,
+    #resume-download-arrow,
+    #resume-progress-bar {
+      transition: none !important;
+      transform: none !important;
+    }
+  }
+</style>
