@@ -3,50 +3,125 @@ import { Image } from 'astro:assets';
 import s2000Hero from '../assets/heromotives-s2000.jpg';
 ---
 
-<figure class="group border border-rule bg-ink">
-  <div class="relative overflow-hidden">
-    <Image
-      src={s2000Hero}
-      alt="Heromotives Global Time Attack Honda S2000 track build"
-      widths={[640, 960, 1280]}
-      sizes="(max-width: 1024px) 100vw, 680px"
-      format="webp"
-      quality={82}
-      loading="eager"
-      class="block w-full h-auto object-cover transition duration-500 ease-out group-hover:scale-[1.02]"
-    />
-    <div class="absolute bottom-3 left-3 bg-ink/85 px-3 py-1.5 backdrop-blur-sm">
-      <p id="hero-i18n-tagline" class="font-mono text-[11px] text-paper">
-        Build, Drive, Understand Better. — S2000 Builds &amp; Diagnostics
-      </p>
+<figure id="hero-showcase-figure" class="group border border-rule bg-ink">
+  <div class="relative aspect-[3/2] w-full overflow-hidden bg-ink">
+    <div id="hero-s2000-slot" class="h-full w-full"></div>
+    <template id="hero-s2000-tpl">
+      <Image
+        src={s2000Hero}
+        alt="Heromotives Global Time Attack Honda S2000 track build"
+        widths={[480, 768, 1024, 1280]}
+        sizes="(max-width: 1024px) 100vw, 680px"
+        format="webp"
+        quality={82}
+        loading="eager"
+        decoding="async"
+        class="block h-full w-full object-cover transition duration-500 ease-out [@media(hover:hover)]:group-hover:scale-[1.02]"
+      />
+    </template>
+    <noscript>
+      <Image
+        src={s2000Hero}
+        alt="Heromotives Global Time Attack Honda S2000 track build"
+        widths={[480, 768, 1024, 1280]}
+        sizes="(max-width: 1024px) 100vw, 680px"
+        format="webp"
+        quality={82}
+        loading="lazy"
+        decoding="async"
+        class="block h-full w-full object-cover"
+      />
+    </noscript>
+    <div class="absolute bottom-3 left-3 right-3 sm:right-auto max-w-full bg-ink/85 px-3 py-1.5 backdrop-blur-sm">
+      <div class="flex items-center gap-2">
+        <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-vermilion motion-safe:animate-pulse" aria-hidden="true"></span>
+        <p id="hero-i18n-tagline" class="font-mono text-[11px] text-paper transition-all duration-200 ease-out">
+          Build, Drive, Understand Better. — S2000 Builds &amp; Diagnostics
+        </p>
+      </div>
     </div>
   </div>
-  <figcaption class="flex items-center justify-between border-t border-rule bg-paper px-3.5 py-2 font-mono text-[11px] text-stone">
+  <figcaption class="flex items-center justify-between gap-2 border-t border-rule bg-paper px-3.5 py-2 font-mono text-[11px] text-stone">
     <span>FIG 02 — HEROMOTIVES (S2000 TIME ATTACK)</span>
     <button
       type="button"
       id="hero-lang-toggle"
       aria-pressed="false"
       aria-label="Toggle Heromotives tagline between English and Japanese"
-      class="border border-ink/25 px-2 py-0.5 text-[10px] font-medium text-ink transition hover:border-vermilion hover:text-vermilion"
+      class="inline-flex items-center gap-1.5 border border-ink/25 px-2 py-0.5 text-[10px] font-medium text-ink transition hover:border-vermilion hover:text-vermilion active:scale-95"
     >
-      EN / JP
+      <span id="hero-lang-en" class="text-ink font-semibold transition-colors">EN</span>
+      <span class="text-stone/60">/</span>
+      <span id="hero-lang-jp" class="text-stone transition-colors">JP</span>
     </button>
   </figcaption>
 </figure>
 
 <script>
+  const figure = document.getElementById('hero-showcase-figure');
+  const slot = document.getElementById('hero-s2000-slot');
+  const tpl = document.getElementById('hero-s2000-tpl') as HTMLTemplateElement | null;
+  let s2000Hydrated = false;
+
+  const hydrateS2000 = () => {
+    if (s2000Hydrated || !slot || !tpl) return;
+    slot.appendChild(tpl.content.cloneNode(true));
+    s2000Hydrated = true;
+  };
+
+  if (figure && 'IntersectionObserver' in window) {
+    const imgObserver = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          hydrateS2000();
+          imgObserver.disconnect();
+        }
+      },
+      { rootMargin: '450px 0px' }
+    );
+    imgObserver.observe(figure);
+  } else {
+    hydrateS2000();
+  }
+
   const toggleBtn = document.getElementById('hero-lang-toggle');
   const tagline = document.getElementById('hero-i18n-tagline');
+  const enLabel = document.getElementById('hero-lang-en');
+  const jpLabel = document.getElementById('hero-lang-jp');
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let isJp = false;
+  let swapTimer: number | undefined;
 
   toggleBtn?.addEventListener('click', () => {
     isJp = !isJp;
     toggleBtn.setAttribute('aria-pressed', String(isJp));
-    if (tagline) {
-      tagline.textContent = isJp
-        ? 'ヒロモーティブ — S2000 ビルド・K24チューニング・整備記録'
-        : 'Build, Drive, Understand Better. — S2000 Builds & Diagnostics';
+    enLabel?.classList.toggle('text-ink', !isJp);
+    enLabel?.classList.toggle('font-semibold', !isJp);
+    enLabel?.classList.toggle('text-stone', isJp);
+    jpLabel?.classList.toggle('text-vermilion', isJp);
+    jpLabel?.classList.toggle('font-semibold', isJp);
+    jpLabel?.classList.toggle('text-stone', !isJp);
+
+    const nextText = isJp
+      ? 'ヒロモーティブ — S2000 ビルド・K24チューニング・整備記録'
+      : 'Build, Drive, Understand Better. — S2000 Builds & Diagnostics';
+    const nextLang = isJp ? 'ja' : 'en';
+
+    if (!tagline) return;
+    window.clearTimeout(swapTimer);
+    if (prefersReduced) {
+      tagline.lang = nextLang;
+      tagline.textContent = nextText;
+      return;
     }
+
+    tagline.style.opacity = '0';
+    tagline.style.transform = 'translateY(4px)';
+    swapTimer = window.setTimeout(() => {
+      tagline.lang = nextLang;
+      tagline.textContent = nextText;
+      tagline.style.opacity = '1';
+      tagline.style.transform = 'translateY(0)';
+    }, 140);
   });
 </script>

@@ -4,73 +4,147 @@ import pbShot from '../assets/pbwhiteboard-shot.png';
 ---
 
 <figure class="border border-rule bg-[#0a0d14]">
-  <div class="relative aspect-[16/10] w-full overflow-hidden">
+  <div id="pb-preview-stage" class="relative aspect-[16/10] w-full overflow-hidden">
     <!-- Interactive Animated Court View -->
-    <div id="pb-live-view" class="h-full w-full">
-      <svg viewBox="0 0 640 400" class="h-full w-full" aria-label="Interactive Pickleball Tactical Court">
+    <div id="pb-live-view" class="h-full w-full select-none">
+      <svg
+        id="pb-court-svg"
+        viewBox="0 0 640 400"
+        class="h-full w-full"
+        role="img"
+        aria-label="Interactive Pickleball Tactical Court"
+      >
+        <defs>
+          <filter id="pb-pointer-shadow" x="-40%" y="-40%" width="180%" height="180%">
+            <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#000000" flood-opacity="0.55" />
+          </filter>
+        </defs>
+
+        <!-- Court Surface & Lines -->
         <rect x="40" y="30" width="560" height="340" rx="6" fill="#132238" stroke="#334155" stroke-width="2" />
         <rect x="80" y="60" width="480" height="280" fill="#1e3a5f" stroke="#e2e8f0" stroke-width="2.5" />
+        <!-- Non-Volley Zone (Kitchen: x=230..410) -->
         <rect x="230" y="60" width="180" height="280" fill="#172e4d" stroke="#e2e8f0" stroke-width="2" />
         <line x1="320" y1="50" x2="320" y2="350" stroke="#4ade80" stroke-width="3" stroke-dasharray="6 4" />
         <line x1="80" y1="200" x2="230" y2="200" stroke="#e2e8f0" stroke-width="2" />
         <line x1="410" y1="200" x2="560" y2="200" stroke="#e2e8f0" stroke-width="2" />
 
+        <!-- Subtle Court Zone Labels -->
+        <text x="275" y="76" text-anchor="middle" fill="#94a3b8" font-size="9" font-family="JetBrains Mono, monospace" letter-spacing="1.2" opacity="0.7">NVZ</text>
+        <text x="365" y="76" text-anchor="middle" fill="#94a3b8" font-size="9" font-family="JetBrains Mono, monospace" letter-spacing="1.2" opacity="0.7">NVZ</text>
+
+        <!-- Step Indicator Pill inside Whiteboard -->
+        <g transform="translate(48, 38)">
+          <rect x="0" y="0" width="238" height="20" rx="3" fill="#0a0d14" fill-opacity="0.82" stroke="#334155" stroke-width="1" />
+          <circle id="pb-phase-dot" cx="11" cy="10" r="3" fill="#f97316" />
+          <text id="pb-phase-label" x="20" y="13.5" fill="#e2e8f0" font-size="9" font-family="JetBrains Mono, monospace" letter-spacing="0.6">
+            01 · DRAW 3RD SHOT DROP
+          </text>
+        </g>
+
+        <!-- Paths -->
         <path
-          id="pb-play-path"
-          d="M 135 270 Q 260 150 385 135"
+          id="pb-incoming-path"
+          d=""
           fill="none"
-          stroke="#a855f7"
-          stroke-width="3.5"
+          stroke="#38bdf8"
+          stroke-width="2.5"
+          stroke-dasharray="5 5"
           stroke-linecap="round"
-          stroke-dasharray="420"
-          class="pb-draw-path"
+          opacity="0"
+        />
+        <path
+          id="pb-switch-path"
+          d=""
+          fill="none"
+          stroke="#2dd4bf"
+          stroke-width="2.2"
+          stroke-dasharray="4 4"
+          stroke-linecap="round"
+          opacity="0"
         />
         <path
           id="pb-move-path"
-          d="M 135 270 L 210 245"
+          d="M 135 270 L 208 242"
           fill="none"
           stroke="#4ade80"
           stroke-width="2.5"
           stroke-dasharray="5 5"
-          opacity="0.85"
+          stroke-linecap="round"
+          opacity="0"
+        />
+        <path
+          id="pb-play-path"
+          d="M 135 270 Q 260 155 375 135"
+          fill="none"
+          stroke="#a855f7"
+          stroke-width="3.5"
+          stroke-linecap="round"
+          opacity="0"
         />
 
-        <polygon id="pb-cone" points="385,122 376,142 394,142" fill="#fbbf24" class="pb-pulse" />
-
-        <g class="pb-token-p1">
-          <circle cx="135" cy="270" r="16" fill="#3b82f6" stroke="#fff" stroke-width="2" />
-          <text x="135" y="275" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" font-family="Inter, sans-serif">P1</text>
-        </g>
-        <g>
-          <circle cx="205" cy="135" r="16" fill="#10b981" stroke="#fff" stroke-width="2" />
-          <text x="205" y="140" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" font-family="Inter, sans-serif">P2</text>
-        </g>
-        <g>
-          <circle cx="435" cy="135" r="16" fill="#ef4444" stroke="#fff" stroke-width="2" />
-          <text x="435" y="140" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" font-family="Inter, sans-serif">O1</text>
-        </g>
-        <g>
-          <circle cx="435" cy="265" r="16" fill="#f97316" stroke="#fff" stroke-width="2" />
-          <text x="435" y="270" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" font-family="Inter, sans-serif">O2</text>
+        <!-- Target Cone -->
+        <g id="pb-cone-group" transform="translate(375, 135)" opacity="0">
+          <circle id="pb-cone-ring" cx="0" cy="0" r="14" fill="none" stroke="#fbbf24" stroke-width="1.5" opacity="0" />
+          <polygon points="0,-12 -9,8 9,8" fill="#fbbf24" stroke="#09090b" stroke-width="1" />
         </g>
 
-        <circle cx="135" cy="270" r="6" fill="#fde047" stroke="#09090b" stroke-width="1.5" class="pb-ball-anim" />
+        <!-- Impact Flash Ring -->
+        <circle id="pb-impact-ring" cx="0" cy="0" r="6" fill="none" stroke="#fde047" stroke-width="2" opacity="0" />
+
+        <!-- Player Tokens (origin-centered for clean transform translation) -->
+        <g id="pb-token-p1" transform="translate(135, 270)">
+          <circle cx="0" cy="0" r="16" fill="#3b82f6" stroke="#fff" stroke-width="2" />
+          <text x="0" y="4.5" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" font-family="Inter, sans-serif">P1</text>
+        </g>
+        <g id="pb-token-p2" transform="translate(208, 135)">
+          <circle cx="0" cy="0" r="16" fill="#10b981" stroke="#fff" stroke-width="2" />
+          <text x="0" y="4.5" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" font-family="Inter, sans-serif">P2</text>
+        </g>
+        <g id="pb-token-o1" transform="translate(435, 135)">
+          <circle cx="0" cy="0" r="16" fill="#ef4444" stroke="#fff" stroke-width="2" />
+          <text x="0" y="4.5" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" font-family="Inter, sans-serif">O1</text>
+        </g>
+        <g id="pb-token-o2" transform="translate(435, 265)">
+          <circle cx="0" cy="0" r="16" fill="#f97316" stroke="#fff" stroke-width="2" />
+          <text x="0" y="4.5" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" font-family="Inter, sans-serif">O2</text>
+        </g>
+
+        <!-- Pickleball -->
+        <g id="pb-ball" transform="translate(135, 270)" opacity="0">
+          <circle cx="0" cy="0" r="6.5" fill="#fde047" stroke="#09090b" stroke-width="1.5" />
+        </g>
+
+        <!-- Simulated Coach Cursor / Touch Pointer -->
+        <g id="pb-pointer" transform="translate(135, 270)" opacity="0" filter="url(#pb-pointer-shadow)">
+          <circle id="pb-pointer-halo" cx="0" cy="0" r="16" fill="#ffffff" fill-opacity="0.16" stroke="#ffffff" stroke-width="1.5" stroke-opacity="0.7" />
+          <circle id="pb-pointer-tap" cx="0" cy="0" r="10" fill="none" stroke="#fde047" stroke-width="2" opacity="0" />
+          <path
+            d="M -2 -2 L -2 17 L 3 12.5 L 6.5 20 L 9.5 18.7 L 6 11 L 12.5 11 Z"
+            fill="#ffffff"
+            stroke="#09090b"
+            stroke-width="1.4"
+            stroke-linejoin="round"
+          />
+        </g>
       </svg>
     </div>
 
-    <!-- Real App Screenshot View -->
-    <div id="pb-shot-view" class="hidden h-full w-full">
+    <!-- Real App Screenshot View (hydrated on demand when App UI is clicked) -->
+    <div id="pb-shot-view" class="hidden h-full w-full"></div>
+    <template id="pb-shot-tpl">
       <Image
         src={pbShot}
         alt="Pickle Play Whiteboard tactical canvas application screenshot"
-        widths={[640, 960, 1280]}
+        widths={[480, 768, 1280]}
         sizes="(max-width: 1024px) 100vw, 680px"
         format="webp"
         quality={85}
-        loading="eager"
+        loading="lazy"
+        decoding="async"
         class="h-full w-full object-cover"
       />
-    </div>
+    </template>
   </div>
 
   <!-- Editorial Caption + Interactive Mode Controls -->
@@ -81,7 +155,7 @@ import pbShot from '../assets/pbwhiteboard-shot.png';
         type="button"
         data-pb-mode="stack"
         aria-pressed="true"
-        class="pb-mode-btn border border-ink bg-ink px-2 py-0.5 text-[10px] font-medium text-paper transition"
+        class="pb-mode-btn border border-ink bg-ink px-2 py-0.5 text-[10px] font-medium text-paper transition active:scale-95"
       >
         3rd Shot Drop
       </button>
@@ -89,7 +163,7 @@ import pbShot from '../assets/pbwhiteboard-shot.png';
         type="button"
         data-pb-mode="poach"
         aria-pressed="false"
-        class="pb-mode-btn border border-ink/25 px-2 py-0.5 text-[10px] font-medium text-ink transition hover:border-vermilion hover:text-vermilion"
+        class="pb-mode-btn border border-ink/25 px-2 py-0.5 text-[10px] font-medium text-ink transition hover:border-vermilion hover:text-vermilion active:scale-95"
       >
         Kitchen Poach
       </button>
@@ -97,7 +171,7 @@ import pbShot from '../assets/pbwhiteboard-shot.png';
         type="button"
         data-pb-mode="screenshot"
         aria-pressed="false"
-        class="pb-mode-btn border border-ink/25 px-2 py-0.5 text-[10px] font-medium text-ink transition hover:border-vermilion hover:text-vermilion"
+        class="pb-mode-btn border border-ink/25 px-2 py-0.5 text-[10px] font-medium text-ink transition hover:border-vermilion hover:text-vermilion active:scale-95"
       >
         App UI
       </button>
@@ -106,41 +180,415 @@ import pbShot from '../assets/pbwhiteboard-shot.png';
 </figure>
 
 <script>
-  const modes: Record<string, { path: string; move: string; cone: string }> = {
-    stack: {
-      path: 'M 135 270 Q 260 150 385 135',
-      move: 'M 135 270 L 210 245',
-      cone: '385,122 376,142 394,142',
-    },
-    poach: {
-      path: 'M 205 135 Q 320 215 470 285',
-      move: 'M 205 135 L 212 215',
-      cone: '470,272 461,292 479,292',
-    },
-  };
+  type Point = { x: number; y: number };
 
-  const buttons = document.querySelectorAll<HTMLButtonElement>('.pb-mode-btn');
+  const stage = document.getElementById('pb-preview-stage');
   const liveView = document.getElementById('pb-live-view');
   const shotView = document.getElementById('pb-shot-view');
-  const playPath = document.getElementById('pb-play-path');
-  const movePath = document.getElementById('pb-move-path');
-  const cone = document.getElementById('pb-cone');
+  const shotTpl = document.getElementById('pb-shot-tpl') as HTMLTemplateElement | null;
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.pb-mode-btn');
+
+  const playPath = document.getElementById('pb-play-path') as SVGPathElement | null;
+  const movePath = document.getElementById('pb-move-path') as SVGPathElement | null;
+  const incomingPath = document.getElementById('pb-incoming-path') as SVGPathElement | null;
+  const switchPath = document.getElementById('pb-switch-path') as SVGPathElement | null;
+
+  const p1El = document.getElementById('pb-token-p1') as SVGGElement | null;
+  const p2El = document.getElementById('pb-token-p2') as SVGGElement | null;
+  const coneGroup = document.getElementById('pb-cone-group') as SVGGElement | null;
+  const coneRing = document.getElementById('pb-cone-ring') as SVGCircleElement | null;
+  const impactRing = document.getElementById('pb-impact-ring') as SVGCircleElement | null;
+  const ballEl = document.getElementById('pb-ball') as SVGGElement | null;
+  const pointerEl = document.getElementById('pb-pointer') as SVGGElement | null;
+  const pointerHalo = document.getElementById('pb-pointer-halo') as SVGCircleElement | null;
+  const pointerTap = document.getElementById('pb-pointer-tap') as SVGCircleElement | null;
+  const phaseLabel = document.getElementById('pb-phase-label');
+  const phaseDot = document.getElementById('pb-phase-dot');
+
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let currentMode: 'stack' | 'poach' | 'screenshot' = 'stack';
+  let isInView = true;
+  let rafId = 0;
+  let cycleStart = 0;
+  let shotHydrated = false;
+
+  const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+  const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
+  const easeInOut = (t: number) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+  const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
+  const seg = (p: number, start: number, end: number) => clamp01((p - start) / (end - start));
+
+  const setTranslate = (el: Element | null, x: number, y: number, scale = 1) => {
+    if (!el) return;
+    el.setAttribute('transform', scale === 1 ? `translate(${x.toFixed(1)}, ${y.toFixed(1)})` : `translate(${x.toFixed(1)}, ${y.toFixed(1)}) scale(${scale.toFixed(3)})`);
+  };
+
+  const samplePath = (path: SVGPathElement | null, t: number): Point => {
+    if (!path) return { x: 0, y: 0 };
+    const len = path.getTotalLength();
+    if (!len) return { x: 0, y: 0 };
+    const pt = path.getPointAtLength(len * clamp01(t));
+    return { x: pt.x, y: pt.y };
+  };
+
+  const setPathProgress = (path: SVGPathElement | null, progress: number, opacity = 1) => {
+    if (!path) return;
+    const len = path.getTotalLength();
+    if (!len) {
+      path.setAttribute('opacity', '0');
+      return;
+    }
+    const p = clamp01(progress);
+    path.style.strokeDasharray = `${len}`;
+    path.style.strokeDashoffset = `${len * (1 - p)}`;
+    path.setAttribute('opacity', p > 0 ? String(opacity) : '0');
+  };
+
+  const setDashedReveal = (path: SVGPathElement | null, progress: number, dashPattern: string, opacity = 0.9) => {
+    if (!path) return;
+    const p = clamp01(progress);
+    if (p <= 0) {
+      path.setAttribute('opacity', '0');
+      return;
+    }
+    path.style.strokeDasharray = dashPattern;
+    path.style.strokeDashoffset = `${(1 - p) * 28}`;
+    path.setAttribute('opacity', String(opacity * easeOut(Math.min(1, p * 2.5))));
+  };
+
+  const setPointer = (x: number, y: number, opacity: number, pressed: boolean, tapProgress = 0) => {
+    if (!pointerEl) return;
+    setTranslate(pointerEl, x, y, pressed ? 0.88 : 1);
+    pointerEl.setAttribute('opacity', opacity.toFixed(2));
+    if (pointerHalo) {
+      pointerHalo.setAttribute('fill-opacity', pressed ? '0.32' : '0.14');
+      pointerHalo.setAttribute('r', pressed ? '13' : '16');
+    }
+    if (pointerTap) {
+      if (tapProgress > 0 && tapProgress < 1) {
+        pointerTap.setAttribute('r', (10 + tapProgress * 16).toFixed(1));
+        pointerTap.setAttribute('opacity', (1 - tapProgress).toFixed(2));
+      } else {
+        pointerTap.setAttribute('opacity', '0');
+      }
+    }
+  };
+
+  const setPhase = (label: string, color: string) => {
+    if (phaseLabel && phaseLabel.textContent !== label) {
+      phaseLabel.textContent = label;
+    }
+    if (phaseDot) {
+      phaseDot.setAttribute('fill', color);
+    }
+  };
+
+  const configureModeGeometry = (mode: 'stack' | 'poach') => {
+    if (mode === 'stack') {
+      incomingPath?.setAttribute('d', '');
+      switchPath?.setAttribute('d', '');
+      movePath?.setAttribute('d', 'M 135 270 L 208 242');
+      playPath?.setAttribute('d', 'M 135 270 Q 260 155 375 135');
+      setTranslate(coneGroup, 375, 135);
+    } else {
+      // Opponent O1 floats a cross-court ball toward P1's side; P2 poaches across the NVZ centerline (staying behind x=230),
+      // P1 switches behind P2 to cover the open half, and P2 punches a sharp volley past O2 into the open corner.
+      incomingPath?.setAttribute('d', 'M 435 135 Q 325 168 226 212');
+      movePath?.setAttribute('d', 'M 208 135 L 212 212');
+      switchPath?.setAttribute('d', 'M 208 265 Q 174 202 194 145');
+      playPath?.setAttribute('d', 'M 226 212 Q 350 285 485 315');
+      setTranslate(coneGroup, 485, 315);
+    }
+  };
+
+  const renderStaticCompleted = (mode: 'stack' | 'poach') => {
+    configureModeGeometry(mode);
+    setPointer(0, 0, 0, false);
+    impactRing?.setAttribute('opacity', '0');
+    coneRing?.setAttribute('opacity', '0');
+
+    if (mode === 'stack') {
+      setPhase('3RD SHOT DROP · NVZ ADVANCE', '#4ade80');
+      setPathProgress(playPath, 1, 1);
+      setDashedReveal(movePath, 1, '5 5', 0.9);
+      setTranslate(p1El, 208, 242);
+      setTranslate(p2El, 208, 135);
+      setTranslate(coneGroup, 375, 135, 1);
+      coneGroup?.setAttribute('opacity', '1');
+      setTranslate(ballEl, 375, 135, 0.9);
+      ballEl?.setAttribute('opacity', '1');
+    } else {
+      setPhase('KITCHEN POACH · SWITCH & VOLLEY', '#4ade80');
+      setDashedReveal(incomingPath, 1, '5 5', 0.8);
+      setDashedReveal(movePath, 1, '5 5', 0.95);
+      setDashedReveal(switchPath, 1, '4 4', 0.85);
+      setPathProgress(playPath, 1, 1);
+      setTranslate(p2El, 212, 212);
+      setTranslate(p1El, 194, 145);
+      setTranslate(coneGroup, 485, 315, 1);
+      coneGroup?.setAttribute('opacity', '1');
+      setTranslate(ballEl, 485, 315, 0.95);
+      ballEl?.setAttribute('opacity', '1');
+    }
+  };
+
+  const renderFrame = (now: number) => {
+    if (currentMode === 'screenshot' || !isInView) {
+      rafId = 0;
+      return;
+    }
+    if (!cycleStart) cycleStart = now;
+    const duration = currentMode === 'stack' ? 5400 : 5800;
+    const p = ((now - cycleStart) % duration) / duration;
+
+    if (currentMode === 'stack') {
+      impactRing?.setAttribute('opacity', '0');
+
+      if (p < 0.25) {
+        // Phase 1: Coach cursor draws 3rd shot drop arc
+        const t = easeInOut(seg(p, 0.02, 0.24));
+        const pt = samplePath(playPath, t);
+        setPhase('01 · DRAW 3RD SHOT DROP', '#a855f7');
+        setTranslate(p1El, 135, 270);
+        setTranslate(p2El, 208, 135);
+        setPathProgress(playPath, t, 1);
+        setDashedReveal(movePath, 0, '5 5');
+        coneGroup?.setAttribute('opacity', '0');
+        ballEl?.setAttribute('opacity', '0');
+        setPointer(pt.x, pt.y, seg(p, 0, 0.03), true);
+      } else if (p < 0.34) {
+        // Glide pointer from shot target back to P1
+        const t = easeInOut(seg(p, 0.25, 0.34));
+        const x = lerp(375, 135, t);
+        const y = lerp(135, 270, t);
+        setPhase('02 · DRAG P1 TO KITCHEN', '#4ade80');
+        setPathProgress(playPath, 1, 1);
+        setTranslate(p1El, 135, 270);
+        setPointer(x, y, 1, false);
+      } else if (p < 0.54) {
+        // Phase 2: Coach drags P1 up to the NVZ line
+        const t = easeInOut(seg(p, 0.35, 0.52));
+        const pt = samplePath(movePath, t);
+        setPhase('02 · DRAG P1 TO KITCHEN', '#4ade80');
+        setTranslate(p1El, pt.x, pt.y);
+        setDashedReveal(movePath, t, '5 5', 0.9);
+        setPointer(pt.x, pt.y, 1, true);
+      } else if (p < 0.66) {
+        // Phase 3: Pointer glides to target cone and taps to place
+        const glide = easeInOut(seg(p, 0.54, 0.60));
+        const tap = seg(p, 0.60, 0.66);
+        const x = lerp(208, 375, glide);
+        const y = lerp(242, 135, glide);
+        setPhase('03 · DROP TARGET CONE', '#fbbf24');
+        setTranslate(p1El, 208, 242);
+        setDashedReveal(movePath, 1, '5 5', 0.9);
+        if (tap > 0) {
+          coneGroup?.setAttribute('opacity', String(easeOut(tap)));
+          setTranslate(coneGroup, 375, 135, lerp(0.55, 1, easeOut(tap)));
+          if (coneRing) {
+            coneRing.setAttribute('r', (10 + tap * 14).toFixed(1));
+            coneRing.setAttribute('opacity', (1 - tap).toFixed(2));
+          }
+        }
+        setPointer(x, y, 1 - seg(p, 0.63, 0.66), tap > 0 && tap < 0.5, tap);
+      } else if (p < 0.92) {
+        // Phase 4: Live Play Execution
+        const prep = seg(p, 0.66, 0.69);
+        const play = easeInOut(seg(p, 0.69, 0.90));
+        setPhase('PLAY ▶ DROP & ADVANCE', '#fde047');
+        setPointer(375, 135, 0, false);
+        coneRing?.setAttribute('opacity', '0');
+        coneGroup?.setAttribute('opacity', '1');
+        setTranslate(coneGroup, 375, 135, 1);
+
+        if (prep < 1) {
+          const rx = lerp(208, 135, prep);
+          const ry = lerp(242, 270, prep);
+          setTranslate(p1El, rx, ry);
+          ballEl?.setAttribute('opacity', '0');
+        } else {
+          const adv = samplePath(movePath, clamp01(play * 1.15));
+          const bPt = samplePath(playPath, play);
+          const arcScale = 1 + Math.sin(play * Math.PI) * 0.42;
+          setTranslate(p1El, adv.x, adv.y);
+          setTranslate(ballEl, bPt.x, bPt.y, arcScale);
+          ballEl?.setAttribute('opacity', '1');
+        }
+      } else {
+        // Hold completed board briefly
+        setPhase('PLAY ▶ DROP LANDED IN NVZ', '#4ade80');
+        setTranslate(p1El, 208, 242);
+        setTranslate(ballEl, 375, 135, 0.9);
+        ballEl?.setAttribute('opacity', String(1 - seg(p, 0.96, 1)));
+      }
+    } else {
+      // Kitchen Poach mode
+      if (p < 0.16) {
+        // Phase 1: Opponent hits floaty cross-court ball toward P1's side
+        const t = easeInOut(seg(p, 0.02, 0.15));
+        const pt = samplePath(incomingPath, t);
+        setPhase('01 · READ CROSS-COURT FLOAT', '#38bdf8');
+        setTranslate(p2El, 208, 135);
+        setTranslate(p1El, 208, 265);
+        setDashedReveal(incomingPath, t, '5 5', 0.85);
+        setDashedReveal(movePath, 0, '5 5');
+        setDashedReveal(switchPath, 0, '4 4');
+        setPathProgress(playPath, 0, 1);
+        coneGroup?.setAttribute('opacity', '0');
+        impactRing?.setAttribute('opacity', '0');
+        ballEl?.setAttribute('opacity', '0');
+        setPointer(pt.x, pt.y, seg(p, 0, 0.03), true);
+      } else if (p < 0.22) {
+        // Pointer glides to P2
+        const t = easeInOut(seg(p, 0.16, 0.22));
+        setPhase('02 · P2 POACH + P1 SWITCH', '#4ade80');
+        setDashedReveal(incomingPath, 1, '5 5', 0.85);
+        setPointer(lerp(226, 208, t), lerp(212, 135, t), 1, false);
+      } else if (p < 0.43) {
+        // Phase 2: Coach drags P2 across centerline along NVZ; P1 switches behind P2
+        const t = easeInOut(seg(p, 0.23, 0.41));
+        const p2Pt = samplePath(movePath, t);
+        const p1Pt = samplePath(switchPath, t);
+        setPhase('02 · P2 POACH + P1 SWITCH', '#4ade80');
+        setTranslate(p2El, p2Pt.x, p2Pt.y);
+        setTranslate(p1El, p1Pt.x, p1Pt.y);
+        setDashedReveal(movePath, t, '5 5', 0.95);
+        setDashedReveal(switchPath, t, '4 4', 0.85);
+        setPointer(p2Pt.x, p2Pt.y, 1, true);
+      } else if (p < 0.62) {
+        // Phase 3: Coach draws sharp put-away volley past O2 & taps cone
+        const draw = easeInOut(seg(p, 0.44, 0.56));
+        const tap = seg(p, 0.56, 0.62);
+        const pt = samplePath(playPath, draw);
+        setPhase('03 · DRAW PUT-AWAY VOLLEY', '#a855f7');
+        setTranslate(p2El, 212, 212);
+        setTranslate(p1El, 194, 145);
+        setDashedReveal(movePath, 1, '5 5', 0.95);
+        setDashedReveal(switchPath, 1, '4 4', 0.85);
+        setPathProgress(playPath, draw, 1);
+        if (tap > 0) {
+          coneGroup?.setAttribute('opacity', String(easeOut(tap)));
+          setTranslate(coneGroup, 485, 315, lerp(0.55, 1, easeOut(tap)));
+          if (coneRing) {
+            coneRing.setAttribute('r', (10 + tap * 14).toFixed(1));
+            coneRing.setAttribute('opacity', (1 - tap).toFixed(2));
+          }
+        }
+        setPointer(pt.x, pt.y, 1 - seg(p, 0.59, 0.62), draw < 1 || tap < 0.5, tap);
+      } else if (p < 0.92) {
+        // Phase 4: Live Poach Execution
+        const prep = seg(p, 0.62, 0.65);
+        setPhase('PLAY ▶ POACH & PUT-AWAY', '#fde047');
+        setPointer(485, 315, 0, false);
+        coneRing?.setAttribute('opacity', '0');
+        coneGroup?.setAttribute('opacity', '1');
+        setTranslate(coneGroup, 485, 315, 1);
+
+        if (prep < 1) {
+          setTranslate(p2El, lerp(212, 208, prep), lerp(212, 135, prep));
+          setTranslate(p1El, lerp(194, 208, prep), lerp(145, 265, prep));
+          ballEl?.setAttribute('opacity', '0');
+          impactRing?.setAttribute('opacity', '0');
+        } else if (p < 0.78) {
+          // Ball floats in from O1 while P2 steps across and P1 switches
+          const t = easeInOut(seg(p, 0.65, 0.78));
+          const bPt = samplePath(incomingPath, t);
+          const p2Pt = samplePath(movePath, t);
+          const p1Pt = samplePath(switchPath, t);
+          setTranslate(p2El, p2Pt.x, p2Pt.y);
+          setTranslate(p1El, p1Pt.x, p1Pt.y);
+          setTranslate(ballEl, bPt.x, bPt.y, 1 + Math.sin(t * Math.PI) * 0.25);
+          ballEl?.setAttribute('opacity', '1');
+          impactRing?.setAttribute('opacity', '0');
+        } else {
+          // Impact flash at intercept & sharp put-away winner
+          const hit = easeOut(seg(p, 0.78, 0.90));
+          const flash = seg(p, 0.78, 0.84);
+          const bPt = samplePath(playPath, hit);
+          setTranslate(p2El, 212, 212);
+          setTranslate(p1El, 194, 145);
+          setTranslate(ballEl, bPt.x, bPt.y, 1.05);
+          ballEl?.setAttribute('opacity', '1');
+          if (impactRing && flash < 1) {
+            impactRing.setAttribute('cx', '226');
+            impactRing.setAttribute('cy', '212');
+            impactRing.setAttribute('r', (8 + flash * 16).toFixed(1));
+            impactRing.setAttribute('opacity', (1 - flash).toFixed(2));
+          } else {
+            impactRing?.setAttribute('opacity', '0');
+          }
+        }
+      } else {
+        setPhase('PLAY ▶ WINNER OPEN CORNER', '#4ade80');
+        impactRing?.setAttribute('opacity', '0');
+        setTranslate(p2El, 212, 212);
+        setTranslate(p1El, 194, 145);
+        setTranslate(ballEl, 485, 315, 0.95);
+        ballEl?.setAttribute('opacity', String(1 - seg(p, 0.96, 1)));
+      }
+    }
+
+    rafId = requestAnimationFrame(renderFrame);
+  };
+
+  const startLoop = () => {
+    if (currentMode === 'screenshot') return;
+    if (prefersReduced) {
+      renderStaticCompleted(currentMode);
+      return;
+    }
+    configureModeGeometry(currentMode);
+    if (!rafId && isInView) {
+      rafId = requestAnimationFrame(renderFrame);
+    }
+  };
+
+  const stopLoop = () => {
+    if (rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
+  };
+
+  // Pause animation when scrolled off-screen to preserve mobile battery & CPU
+  if (stage && 'IntersectionObserver' in window) {
+    const viewObserver = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        isInView = Boolean(entry?.isIntersecting);
+        if (isInView) {
+          startLoop();
+        } else {
+          stopLoop();
+        }
+      },
+      { threshold: 0.05 }
+    );
+    viewObserver.observe(stage);
+  }
 
   buttons.forEach((btn) => {
     btn.addEventListener('click', () => {
-      const mode = btn.dataset.pbMode || 'stack';
+      const mode = (btn.dataset.pbMode as 'stack' | 'poach' | 'screenshot') || 'stack';
+      currentMode = mode;
 
       if (mode === 'screenshot') {
+        stopLoop();
+        if (!shotHydrated && shotView && shotTpl) {
+          shotView.appendChild(shotTpl.content.cloneNode(true));
+          shotHydrated = true;
+        }
         liveView?.classList.add('hidden');
         shotView?.classList.remove('hidden');
       } else {
         shotView?.classList.add('hidden');
         liveView?.classList.remove('hidden');
-        const cfg = modes[mode];
-        if (cfg) {
-          playPath?.setAttribute('d', cfg.path);
-          movePath?.setAttribute('d', cfg.move);
-          cone?.setAttribute('points', cfg.cone);
+        cycleStart = performance.now();
+        configureModeGeometry(mode);
+        if (prefersReduced) {
+          renderStaticCompleted(mode);
+        } else {
+          startLoop();
         }
       }
 
@@ -152,49 +600,11 @@ import pbShot from '../assets/pbwhiteboard-shot.png';
         b.classList.toggle('text-paper', isActive);
         b.classList.toggle('border-ink/25', !isActive);
         b.classList.toggle('text-ink', !isActive);
+        b.classList.toggle('hover:border-vermilion', !isActive);
+        b.classList.toggle('hover:text-vermilion', !isActive);
       });
     });
   });
-</script>
 
-<style>
-  .pb-draw-path {
-    animation: pbDraw 3.2s ease-in-out infinite;
-  }
-  .pb-token-p1 {
-    animation: pbAdvance 3.2s ease-in-out infinite;
-  }
-  .pb-ball-anim {
-    animation: pbBall 3.2s ease-in-out infinite;
-  }
-  .pb-pulse {
-    transform-origin: center;
-    animation: pbPulse 1.8s ease-in-out infinite;
-  }
-  @keyframes pbDraw {
-    0% { stroke-dashoffset: 420; opacity: 0.35; }
-    45%, 85% { stroke-dashoffset: 0; opacity: 1; }
-    100% { stroke-dashoffset: 0; opacity: 0.35; }
-  }
-  @keyframes pbAdvance {
-    0%, 15% { transform: translate(0, 0); }
-    60%, 85% { transform: translate(65px, -22px); }
-    100% { transform: translate(0, 0); }
-  }
-  @keyframes pbBall {
-    0% { transform: translate(0, 0); opacity: 0; }
-    15% { transform: translate(0, 0); opacity: 1; }
-    55% { transform: translate(250px, -135px); opacity: 1; }
-    85%, 100% { transform: translate(250px, -135px); opacity: 0; }
-  }
-  @keyframes pbPulse {
-    0%, 100% { opacity: 0.75; }
-    50% { opacity: 1; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .pb-draw-path, .pb-token-p1, .pb-ball-anim, .pb-pulse {
-      animation: none;
-      stroke-dashoffset: 0;
-    }
-  }
-</style>
+  startLoop();
+</script>
