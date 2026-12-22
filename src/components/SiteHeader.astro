@@ -11,20 +11,21 @@ const impactHref = isHome ? '#impact' : '/#impact';
 ---
 
 <header class="sticky top-0 z-50 border-b border-rule bg-paper/90 backdrop-blur-md">
-  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-4">
-    <a href={brandHref} class="whitespace-nowrap font-mono text-xs font-medium uppercase tracking-widest text-ink">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-4 sm:gap-4 sm:px-6">
+    <a href={brandHref} class="whitespace-nowrap font-mono text-[11px] font-medium uppercase tracking-widest text-ink sm:text-xs">
       Matthew Wong <span class="hidden sm:inline"><span class="text-vermilion">/</span> Tempe, AZ</span>
     </a>
-    <nav class="flex items-center gap-4 font-mono text-xs uppercase tracking-wider text-stone sm:gap-6">
+    <nav class="flex items-center gap-3 font-mono text-[11px] uppercase tracking-wider text-stone sm:gap-6 sm:text-xs">
       <a href={workHref} class="whitespace-nowrap transition hover:text-ink">Work</a>
       <a href={impactHref} class="whitespace-nowrap transition hover:text-ink">Impact</a>
       <a
         href="/resume/wongcoderResume.pdf"
         target="_blank"
         rel="noopener noreferrer"
-        class="whitespace-nowrap border border-ink bg-ink px-2.5 py-1.5 text-paper transition hover:border-vermilion hover:bg-vermilion sm:px-3"
+        class="group inline-flex items-center gap-1 whitespace-nowrap border border-ink bg-ink px-2 py-1.5 text-paper transition active:scale-[0.97] hover:border-vermilion hover:bg-vermilion sm:px-3"
       >
-        Resume ↗
+        <span>Resume</span>
+        <span class="inline-block transition-transform duration-200 [@media(hover:hover)]:group-hover:translate-x-0.5 [@media(hover:hover)]:group-hover:-translate-y-0.5" aria-hidden="true">↗</span>
       </a>
     </nav>
   </div>

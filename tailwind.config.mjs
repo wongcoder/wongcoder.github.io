@@ -14,7 +14,7 @@ export default {
         ink: '#111111',
         stone: '#63635E',
         rule: '#D8D6CF',
-        vermilion: '#D9381E',
+        vermilion: '#C93219',
       },
     },
   },
