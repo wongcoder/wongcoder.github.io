@@ -42,13 +42,18 @@ jobs:
             exit 0
           fi
 
-          pr_json="$(gh pr view "${pr_num}" -R "${REPO}" --json number,state,headRefOid,headRefName,author)"
+          pr_json="$(gh pr view "${pr_num}" -R "${REPO}" --json number,state,headRefOid,headRefName,author,isCrossRepository,files)"
           pr_state="$(jq -r '.state' <<< "${pr_json}")"
           pr_sha="$(jq -r '.headRefOid' <<< "${pr_json}")"
           pr_author="$(jq -r '.author.login' <<< "${pr_json}")"
+          is_cross_repo="$(jq -r '.isCrossRepository' <<< "${pr_json}")"
 
           if [[ "${pr_state}" != "OPEN" ]]; then
             echo "PR #${pr_num} is ${pr_state}; skipping."
+            exit 0
+          fi
+          if [[ "${is_cross_repo}" != "false" ]]; then
+            echo "PR #${pr_num} is from a fork; skipping."
             exit 0
           fi
           if [[ "${pr_author}" != "app/dependabot" && "${pr_author}" != "dependabot[bot]" ]]; then
@@ -57,6 +62,21 @@ jobs:
           fi
           if [[ "${pr_sha}" != "${HEAD_SHA}" ]]; then
             echo "PR #${pr_num} HEAD (${pr_sha}) no longer matches tested SHA (${HEAD_SHA}); skipping."
+            exit 0
+          fi
+
+          # Verify every commit is actually authored by Dependabot and GitHub-signature verified.
+          commits_json="$(gh api "repos/${REPO}/pulls/${pr_num}/commits")"
+          bad_commits="$(jq -r '[.[] | select(.author.login != "dependabot[bot]" or (.committer.login != "web-flow" and .committer.login != "dependabot[bot]") or .commit.verification.verified != true) | .sha] | join(",")' <<< "${commits_json}")"
+          if [[ -n "${bad_commits}" ]]; then
+            echo "PR #${pr_num} contains non-Dependabot or unverified commit(s): ${bad_commits}; skipping."
+            exit 0
+          fi
+
+          # Verify the PR only modifies npm manifest/lockfile.
+          bad_files="$(jq -r '[.files[].path | select(. != "package.json" and . != "package-lock.json")] | join(",")' <<< "${pr_json}")"
+          if [[ -n "${bad_files}" ]]; then
+            echo "PR #${pr_num} modifies unexpected file(s): ${bad_files}; skipping."
             exit 0
           fi
 
