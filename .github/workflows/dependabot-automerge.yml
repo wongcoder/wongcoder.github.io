@@ -1,0 +1,81 @@
+name: Dependabot Auto-Merge
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+jobs:
+  merge-if-green:
+    if: >-
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Auto-merge passing Dependabot PR and trigger deploy
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          PR_NUMBER: ${{ github.event.workflow_run.pull_requests[0].number }}
+        run: |
+          set -euo pipefail
+
+          # Only ever act on Dependabot branches.
+          if [[ "${HEAD_BRANCH}" != dependabot/* ]]; then
+            echo "Skipping non-Dependabot branch: ${HEAD_BRANCH}"
+            exit 0
+          fi
+
+          pr_num="${PR_NUMBER}"
+          if [[ -z "${pr_num}" ]]; then
+            pr_num="$(gh pr list -R "${REPO}" --state open --head "${HEAD_BRANCH}" --json number --jq '.[0].number // empty')"
+          fi
+          if [[ -z "${pr_num}" ]]; then
+            echo "No open PR found for branch ${HEAD_BRANCH}"
+            exit 0
+          fi
+
+          pr_json="$(gh pr view "${pr_num}" -R "${REPO}" --json number,state,headRefOid,headRefName,author)"
+          pr_state="$(jq -r '.state' <<< "${pr_json}")"
+          pr_sha="$(jq -r '.headRefOid' <<< "${pr_json}")"
+          pr_author="$(jq -r '.author.login' <<< "${pr_json}")"
+
+          if [[ "${pr_state}" != "OPEN" ]]; then
+            echo "PR #${pr_num} is ${pr_state}; skipping."
+            exit 0
+          fi
+          if [[ "${pr_author}" != "app/dependabot" && "${pr_author}" != "dependabot[bot]" ]]; then
+            echo "PR #${pr_num} author is ${pr_author}; skipping."
+            exit 0
+          fi
+          if [[ "${pr_sha}" != "${HEAD_SHA}" ]]; then
+            echo "PR #${pr_num} HEAD (${pr_sha}) no longer matches tested SHA (${HEAD_SHA}); skipping."
+            exit 0
+          fi
+
+          echo "Merging passing Dependabot PR #${pr_num} (${HEAD_BRANCH} @ ${HEAD_SHA})..."
+          merged=false
+          for attempt in 1 2 3; do
+            if gh pr merge "${pr_num}" -R "${REPO}" --squash --delete-branch --match-head-commit "${HEAD_SHA}"; then
+              merged=true
+              break
+            fi
+            echo "Merge attempt ${attempt} failed; waiting 5s before retry..."
+            sleep 5
+          done
+
+          if [[ "${merged}" != "true" ]]; then
+            echo "Failed to merge PR #${pr_num}"
+            exit 1
+          fi
+
+          # Merges made with GITHUB_TOKEN do not trigger push workflows, so dispatch Pages deploy explicitly.
+          echo "Triggering Deploy Astro site to GitHub Pages..."
+          gh workflow run deploy.yml -R "${REPO}" --ref master
