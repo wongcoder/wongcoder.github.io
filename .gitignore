@@ -4,3 +4,7 @@ node_modules/
 dist/
 .astro/
 .DS_Store
+npm-cache/
+astro/
+preview.log
+served-*.html
