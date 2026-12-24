@@ -92,10 +92,10 @@ const impactRows = [
             id="hero-parallax-img"
             src={heroPhoto}
             alt="Airport terminal silhouettes against overcast sky, photographed by Matthew Wong"
-            widths={[480, 768, 1024, 1440]}
-            sizes="(max-width: 1200px) 100vw, 1152px"
+            widths={[480, 640, 768, 1024, 1440]}
+            sizes="(max-width: 1200px) calc(100vw - 48px), 1104px"
             format="webp"
-            quality={82}
+            quality={78}
             loading="eager"
             decoding="sync"
             fetchpriority="high"
@@ -160,7 +160,7 @@ const impactRows = [
                 rel="noopener noreferrer"
                 class="inline-block border border-ink bg-ink px-4 py-2 font-mono text-xs uppercase tracking-wider text-paper transition active:scale-[0.98] hover:border-vermilion hover:bg-vermilion"
               >
-                Visit Live Site ↗
+                Visit Live Site<span class="sr-only"> — Pickle Play Whiteboard</span> ↗
               </a>
               <a
                 href="https://github.com/wongcoder/pbwhiteboard"
@@ -168,7 +168,7 @@ const impactRows = [
                 rel="noopener noreferrer"
                 class="inline-block border border-ink px-4 py-2 font-mono text-xs uppercase tracking-wider text-ink transition active:scale-[0.98] hover:border-vermilion hover:text-vermilion"
               >
-                Source on GitHub ↗
+                Source on GitHub<span class="sr-only"> — Pickle Play Whiteboard</span> ↗
               </a>
             </div>
           </div>
@@ -208,7 +208,7 @@ const impactRows = [
                 rel="noopener noreferrer"
                 class="inline-block border border-ink bg-ink px-4 py-2 font-mono text-xs uppercase tracking-wider text-paper transition active:scale-[0.98] hover:border-vermilion hover:bg-vermilion"
               >
-                Visit Live Site ↗
+                Visit Live Site<span class="sr-only"> — Heromotives</span> ↗
               </a>
               <a
                 href="https://github.com/wongcoder/heromotives"
@@ -216,7 +216,7 @@ const impactRows = [
                 rel="noopener noreferrer"
                 class="inline-block border border-ink px-4 py-2 font-mono text-xs uppercase tracking-wider text-ink transition active:scale-[0.98] hover:border-vermilion hover:text-vermilion"
               >
-                Source on GitHub ↗
+                Source on GitHub<span class="sr-only"> — Heromotives</span> ↗
               </a>
             </div>
           </div>
