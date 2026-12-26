@@ -36,13 +36,13 @@ import s2000Hero from '../assets/heromotives-s2000.jpg';
       <div class="flex items-center gap-2">
         <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-vermilion motion-safe:animate-pulse" aria-hidden="true"></span>
         <p id="hero-i18n-tagline" class="font-mono text-[11px] text-paper transition-all duration-200 ease-out">
-          Build, Drive, Understand Better. — S2000 Builds &amp; Diagnostics
+          Build, Drive, Understand Better. / S2000 Builds &amp; Diagnostics
         </p>
       </div>
     </div>
   </div>
   <figcaption class="flex items-center justify-between gap-2 border-t border-rule bg-paper px-3.5 py-2 font-mono text-[11px] text-stone">
-    <span>FIG 02 — HEROMOTIVES (S2000 TIME ATTACK)</span>
+    <span>FIG 02 / HEROMOTIVES (S2000)</span>
     <button
       type="button"
       id="hero-lang-toggle"
@@ -103,8 +103,8 @@ import s2000Hero from '../assets/heromotives-s2000.jpg';
     jpLabel?.classList.toggle('text-stone', !isJp);
 
     const nextText = isJp
-      ? 'ヒロモーティブ — S2000 ビルド・K24チューニング・整備記録'
-      : 'Build, Drive, Understand Better. — S2000 Builds & Diagnostics';
+      ? 'ヒロモーティブ / S2000 ビルド・K24チューニング・整備記録'
+      : 'Build, Drive, Understand Better. / S2000 Builds & Diagnostics';
     const nextLang = isJp ? 'ja' : 'en';
 
     if (!tagline) return;
