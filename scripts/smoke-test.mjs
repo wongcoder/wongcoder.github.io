@@ -40,7 +40,7 @@ for (const file of [...onDisk].filter((f) => f.endsWith('.js'))) {
 // Content & regression assertions.
 const expectedInIndex = [
   'Matthew Wong',
-  'Independent Builds',
+  'Projects',
   'Production Impact',
   'Beyond Code',
   'id="hero-parallax-img"',
