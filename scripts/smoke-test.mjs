@@ -42,7 +42,7 @@ const expectedInIndex = [
   'Matthew Wong',
   'Projects',
   'Production Impact',
-  'Beyond Code',
+  'Other Stuff',
   'id="hero-parallax-img"',
   'id="pb-court-svg"',
   'id="hero-lang-toggle"',

@@ -1,7 +1,7 @@
 {
   "name": "wongcoder.github.io",
   "version": "1.0.0",
-  "description": "This is my portfolio. I basically just used a CDN since I'm too cheap to deploy on AWS/Azure with a fully featured app.",
+  "description": "This is my portfolio. Still too cheap for AWS/Azure, so it's a static Astro site deployed to GitHub Pages with GitHub Actions.",
   "main": "index.js",
   "scripts": {
     "dev": "astro dev",
