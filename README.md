@@ -25,9 +25,9 @@ flowchart TD
   Deploy --> Live["GitHub Pages (thewongcode.net)"]
 ```
 
-- **`.github/workflows/ci.yml`** — Runs on PRs to `master` (read-only token): `npm ci`, `npm run build`, and `npm run test:smoke`.
-- **`.github/workflows/dependabot-automerge.yml`** — If `CI` passes on a Dependabot PR, it double-checks that it's actually from this repo, authored/signed by Dependabot, and only touches `package.json` / `package-lock.json`. If all that looks good, it squash-merges and kicks off a deploy (since merges made with `GITHUB_TOKEN` don't fire `push` workflows).
-- **`.github/workflows/deploy.yml`** — Runs on pushes to `master` (or manually). Builds, smoke-tests, uploads `./dist`, and ships it to GitHub Pages.
+- **`.github/workflows/ci.yml`**: Runs on PRs to `master` (read-only token): `npm ci`, `npm run build`, and `npm run test:smoke`.
+- **`.github/workflows/dependabot-automerge.yml`**: If `CI` passes on a Dependabot PR, it double-checks that it's actually from this repo, authored/signed by Dependabot, and only touches `package.json` / `package-lock.json`. If all that looks good, it squash-merges and kicks off a deploy (since merges made with `GITHUB_TOKEN` don't fire `push` workflows).
+- **`.github/workflows/deploy.yml`**: Runs on pushes to `master` (or manually). Builds, smoke-tests, uploads `./dist`, and ships it to GitHub Pages.
 
 The smoke test ([`scripts/smoke-test.mjs`](scripts/smoke-test.mjs)) is nothing fancy: it checks that the HTML/resume/CNAME/assets are all there with no orphans, syntax-checks the built JS, makes sure the main sections and interactive bits didn't disappear (and that LinkedIn stays gone), and serves `./dist` locally to make sure every route returns `200`.
 
